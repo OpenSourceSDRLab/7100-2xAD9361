@@ -1,25 +1,25 @@
 ---
-title: 7100_2XAD9361 Quick Start Guide
-product: 7100_2XAD9361
-doc_id: OSSDRLAB-7100_2XAD9361-QSG
+title: 7100-2xAD9361 Quick Start Guide
+product: 7100-2xAD9361
+doc_id: OSSDRLAB-7100-2xAD9361-QSG
 version: 1.0
 date: 2026-11-12
-repo: https://github.com/OpenSourceSDRLab/7100_2XAD9361
+repo: https://github.com/OpenSourceSDRLab/7100-2xAD9361
 ---
 
 <!-- ossl:header -->
 <p><a href="https://www.opensourcesdrlab.com"><img src="../images/OpenSourceSDRLab-banner.jpg" alt="OpenSourceSDRLab" width="100%"></a></p>
 
-# 7100_2XAD9361 Quick Start Guide
+# 7100-2xAD9361 Quick Start Guide
 
 | Product | Document | Version | Date |
 |---|---|---|---|
-| 7100_2XAD9361 | OSSDRLAB-7100_2XAD9361-QSG | 1.0 | 2026-11-12 |
+| 7100-2xAD9361 | OSSDRLAB-7100-2xAD9361-QSG | 1.0 | 2026-11-12 |
 <!-- /ossl:header -->
 
 ## 1. Overview
 
-The 7100_2XAD9361 is a stand-alone software-defined radio built around a Xilinx Zynq-7000 XC7Z100 SoC and two Analog Devices AD9361 RF transceivers. Together the two transceivers provide four transmit and four receive channels that can be synchronised, in the same arrangement as the Analog Devices FMCOMMS5 evaluation board. An on-board ADF5355 synthesizer can drive the local-oscillator inputs of both AD9361, so that all eight channels share one LO.
+The 7100-2xAD9361 is a stand-alone software-defined radio built around a Xilinx Zynq-7000 XC7Z100 SoC and two Analog Devices AD9361 RF transceivers. Together the two transceivers provide four transmit and four receive channels that can be synchronised, in the same arrangement as the Analog Devices FMCOMMS5 evaluation board. An on-board ADF5355 synthesizer can drive the local-oscillator inputs of both AD9361, so that all eight channels share one LO.
 
 This guide shows how to boot the board from the prebuilt Linux SD-card image, how to reach the radios over the network, how to use the shared external LO, how to run the bare-metal reference designs, and how to rebuild everything from the sources in this repository.
 
@@ -27,11 +27,11 @@ This guide shows how to boot the board from the prebuilt Linux SD-card image, ho
 
 | Item | Notes |
 |---|---|
-| 7100_2XAD9361 board | with the 12 V power adapter and Ethernet cable from the package |
+| 7100-2xAD9361 board | with the 12 V power adapter and Ethernet cable from the package |
 | microSD card | 1 GB or larger (the image is 120 MiB) |
 | USB Type-C cable | for the DEBUG port (serial console and JTAG) |
 | PC | Windows or Linux, with an Ethernet port |
-| SD-card image | `7100_2XAD9361_SD-image_PetaLinux2022.2_120MiB.img.xz` from the [Releases](../../../releases) page |
+| SD-card image | `7100-2xAD9361_SD-image_PetaLinux2022.2_120MiB.img.xz` from the [Releases](../../../releases) page |
 | SD-card writing tool | any image writer, for example balenaEtcher or Win32 Disk Imager, or `dd` on Linux |
 | Serial terminal | any terminal program (115200 baud, 8 data bits, no parity, 1 stop bit) |
 | IIO Oscilloscope (optional) | from Analog Devices: <https://github.com/analogdevicesinc/iio-oscilloscope/releases> |
@@ -40,7 +40,7 @@ This guide shows how to boot the board from the prebuilt Linux SD-card image, ho
 
 ## 3. Board connectors
 
-<p align="center"><img src="../images/7100_2XAD9361-ports.jpg" alt="7100_2XAD9361 rear panel: ETH, RST, USB, DEBUG, DC-12V" width="50%"></p>
+<p align="center"><img src="../images/7100-2xAD9361-ports.jpg" alt="7100-2xAD9361 rear panel: ETH, RST, USB, DEBUG, DC-12V" width="50%"></p>
 
 | Connector / control | Function |
 |---|---|
@@ -55,15 +55,15 @@ This guide shows how to boot the board from the prebuilt Linux SD-card image, ho
 | BOOT | boot-mode switch (SD card or QSPI flash) |
 | PS_LED | white status LED on PS MIO7; blinks as the Linux heartbeat |
 
-See `hardware/7100_2XAD9361_Schematic.pdf` for the full schematic.
+See `hardware/7100-2xAD9361_Schematic.pdf` for the full schematic.
 
 ## 4. Boot Linux from the SD card
 
-1. Decompress `7100_2XAD9361_SD-image_PetaLinux2022.2_120MiB.img.xz` (for example with 7-Zip, or `xz -d` on Linux) and write the `.img` file to the microSD card with your SD-card writer. On Linux:
+1. Decompress `7100-2xAD9361_SD-image_PetaLinux2022.2_120MiB.img.xz` (for example with 7-Zip, or `xz -d` on Linux) and write the `.img` file to the microSD card with your SD-card writer. On Linux:
 
         lsblk                                   # find the SD card, for example /dev/sdb
         sudo umount /dev/sdX* 2>/dev/null || true
-        sudo dd if=7100_2XAD9361_SD-image_PetaLinux2022.2_120MiB.img of=/dev/sdX bs=4M conv=fsync
+        sudo dd if=7100-2xAD9361_SD-image_PetaLinux2022.2_120MiB.img of=/dev/sdX bs=4M conv=fsync
         sync
 
     Replace `/dev/sdX` with the SD card, never with a system disk.
@@ -78,7 +78,7 @@ See `hardware/7100_2XAD9361_Schematic.pdf` for the full schematic.
 
 6. The white PS_LED blinks as soon as Linux is running (kernel heartbeat trigger); it does not depend on the radios. The `fmcomms5-heartbeat` service checks both AD9361 and writes their state to the system log. When both radios are ready, `logread | grep fmcomms5-heartbeat` shows `ready: radios=2 ad9361-phy=fdd ad9361-phy-B=fdd`.
 
-> **Tip:** to update only the boot files or the root filesystem, use `7100_2XAD9361_SD-boot-files_PetaLinux2022.2.zip` instead of the whole image: copy `BOOT.BIN`, `image.ub`, `boot.scr` and `system.dtb` to the FAT32 partition, and extract `rootfs.tar.gz` to the ext4 partition with `sudo tar -xpf rootfs.tar.gz -C <mount point>`. To prepare a blank card for this, create a 48 MiB FAT32 partition labelled `BOOT` starting at 1 MiB and an ext4 partition labelled `rootfs` on the rest of the card, for example with `parted`, `mkfs.vfat -F 32 -n BOOT` and `mkfs.ext4 -L rootfs`.
+> **Tip:** to update only the boot files or the root filesystem, use `7100-2xAD9361_SD-boot-files_PetaLinux2022.2.zip` instead of the whole image: copy `BOOT.BIN`, `image.ub`, `boot.scr` and `system.dtb` to the FAT32 partition, and extract `rootfs.tar.gz` to the ext4 partition with `sudo tar -xpf rootfs.tar.gz -C <mount point>`. To prepare a blank card for this, create a 48 MiB FAT32 partition labelled `BOOT` starting at 1 MiB and an ext4 partition labelled `rootfs` on the rest of the card, for example with `parted`, `mkfs.vfat -F 32 -n BOOT` and `mkfs.ext4 -L rootfs`.
 
 ## 5. Use the radios
 
@@ -104,7 +104,7 @@ The board's ADF5355 synthesizer (schematic sheet 18, IC17) feeds the TX and RX `
 
 ## 6. Bare-metal reference designs
 
-The bare-metal designs use the same board without Linux. The prebuilt files are in `7100_2XAD9361_FMCOMMS5-baremetal_prebuilt_Vivado2023.2.zip` on the [Releases](../../../releases) page.
+The bare-metal designs use the same board without Linux. The prebuilt files are in `7100-2xAD9361_FMCOMMS5-baremetal_prebuilt_Vivado2023.2.zip` on the [Releases](../../../releases) page.
 
 | File | What it does |
 |---|---|

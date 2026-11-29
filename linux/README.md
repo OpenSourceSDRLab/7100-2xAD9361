@@ -1,4 +1,4 @@
-# Linux (PetaLinux 2022.2) for the 7100_2XAD9361
+# Linux (PetaLinux 2022.2) for the 7100-2xAD9361
 
 This folder holds the board-specific part of the PetaLinux project that builds the SD-card image in the Releases. Everything else comes unchanged from Analog Devices and Xilinx/AMD release 2022_R2 / 2022.2.
 
@@ -26,7 +26,7 @@ On Ubuntu with PetaLinux 2022.2 and (only if you change the HDL) Vivado 2022.2:
 
 1. Create the project tree. `<repo>` is your clone of this repository:
 
-        mkdir -p ~/7100_2XAD9361 && cd ~/7100_2XAD9361
+        mkdir -p ~/7100-2xAD9361 && cd ~/7100-2xAD9361
         git clone -b hdl_2022_r2 https://github.com/analogdevicesinc/hdl.git hdl
         git clone -b 2022_R2 https://github.com/analogdevicesinc/meta-adi.git meta-adi-2022_R2
         git clone -b 2022_R2 https://github.com/analogdevicesinc/linux.git linux-2022_R2

@@ -1,12 +1,12 @@
 <p><a href="https://www.opensourcesdrlab.com"><img src="images/OpenSourceSDRLab-banner.jpg" alt="OpenSourceSDRLab" width="100%"></a></p>
 
-# 7100_2XAD9361
+# 7100-2xAD9361
 
-Schematic, Linux (PetaLinux) and bare-metal reference designs and SD-card image for the **OpenSourceSDRLab 7100_2XAD9361**, a stand-alone SDR board that combines a Xilinx Zynq-7000 XC7Z100 SoC with two Analog Devices AD9361 RF transceivers (4 TX + 4 RX, synchronised) in an aluminium case.
+Schematic, Linux (PetaLinux) and bare-metal reference designs and SD-card image for the **OpenSourceSDRLab 7100-2xAD9361**, a stand-alone SDR board that combines a Xilinx Zynq-7000 XC7Z100 SoC with two Analog Devices AD9361 RF transceivers (4 TX + 4 RX, synchronised) in an aluminium case.
 
 <p align="center">
-  <img src="images/7100_2XAD9361-main.jpg" alt="7100_2XAD9361" width="45%">
-  <img src="images/7100_2XAD9361-angle-1.jpg" alt="7100_2XAD9361, angled view" width="45%">
+  <img src="images/7100-2xAD9361-main.jpg" alt="7100-2xAD9361" width="45%">
+  <img src="images/7100-2xAD9361-angle-1.jpg" alt="7100-2xAD9361, angled view" width="45%">
 </p>
 
 ## Product link
@@ -48,9 +48,9 @@ Large files are attached to the [Releases](../../releases) page instead of being
 
 | File | Contents |
 |---|---|
-| `7100_2XAD9361_SD-image_PetaLinux2022.2_120MiB.img.xz` | Complete SD-card image (two partitions, 120 MiB after decompression) |
-| `7100_2XAD9361_SD-boot-files_PetaLinux2022.2.zip` | The same boot files and root filesystem as separate files (`BOOT.BIN`, `image.ub`, `boot.scr`, `system.dtb`, `rootfs.tar.gz`) |
-| `7100_2XAD9361_FMCOMMS5-baremetal_prebuilt_Vivado2023.2.zip` | Prebuilt bare-metal files: bitstream, `.ltx`, `.xsa`, FSBL and application `.elf` files |
+| `7100-2xAD9361_SD-image_PetaLinux2022.2_120MiB.img.xz` | Complete SD-card image (two partitions, 120 MiB after decompression) |
+| `7100-2xAD9361_SD-boot-files_PetaLinux2022.2.zip` | The same boot files and root filesystem as separate files (`BOOT.BIN`, `image.ub`, `boot.scr`, `system.dtb`, `rootfs.tar.gz`) |
+| `7100-2xAD9361_FMCOMMS5-baremetal_prebuilt_Vivado2023.2.zip` | Prebuilt bare-metal files: bitstream, `.ltx`, `.xsa`, FSBL and application `.elf` files |
 | `SHA256SUMS.txt` | SHA-256 checksums of the files above |
 
 Check a download with `shasum -a 256 -c SHA256SUMS.txt` (macOS / Linux) or `certutil -hashfile <file> SHA256` (Windows).

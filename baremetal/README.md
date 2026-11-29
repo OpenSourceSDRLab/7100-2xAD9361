@@ -1,4 +1,4 @@
-# Bare-metal reference designs for the 7100_2XAD9361 (Vivado / Vitis 2023.2)
+# Bare-metal reference designs for the 7100-2xAD9361 (Vivado / Vitis 2023.2)
 
 | Path | Contents |
 |---|---|
@@ -38,4 +38,4 @@ The changed files are `projects/fmcomms5/zc706/system_top.v` and `system_constr.
 3. For `FMCOMMS5`, import the folders `ad9361`, `api`, `axi_core`, `iio`, `include`, `src`, `util` and `xilinx`, and add these include directories (ARM v7 gcc compiler > Directories): `ad9361`, `api`, `axi_core`, `iio`, `iio/iio_app`, `include`, `src`, `util`, `xilinx`. The build options are in `src/app_config.h` (`XILINX_PLATFORM`, `FMCOMMS5`, `DMA_EXAMPLE`) and the GPIO/SPI assignments in `src/parameters.h`.
 4. Build and run over JTAG; the serial console is PS UART0, 115200 8N1.
 
-Prebuilt files of all designs are in `7100_2XAD9361_FMCOMMS5-baremetal_prebuilt_Vivado2023.2.zip` on the Releases page.
+Prebuilt files of all designs are in `7100-2xAD9361_FMCOMMS5-baremetal_prebuilt_Vivado2023.2.zip` on the Releases page.
